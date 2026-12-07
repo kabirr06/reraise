@@ -1,0 +1,67 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---------- helpers ----------
+    function today() { return request.time.toMillis() / 86400000; }
+    function dayOk(d) { return d <= today() && d >= today() - 1; }   // today, or yesterday for players near midnight UTC
+    function myScorePath(day) { return /databases/$(database)/documents/scores/$(day)/players/$(request.auth.uid); }
+    function myBucket(day) { return string(int(getAfter(myScorePath(day)).data.bb / 10)); }
+    // A tally may change only in the same write that records this player's first score for the day.
+    function freshScore(day) {
+      return request.auth != null
+        && !exists(myScorePath(day))
+        && existsAfter(myScorePath(day));
+    }
+
+    // ---------- each player's seat and daily results (private) ----------
+    match /users/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+
+      match /days/{day} {
+        allow read: if request.auth != null && request.auth.uid == uid;
+        // A day can be created once, only for today (or yesterday).
+        allow create: if request.auth != null && request.auth.uid == uid
+          && request.resource.data.d is int
+          && string(request.resource.data.d) == day
+          && dayOk(request.resource.data.d);
+        // While a deal is in progress, results can only grow. Once finished, it is locked for good.
+        allow update: if request.auth != null && request.auth.uid == uid
+          && resource.data.done == false
+          && request.resource.data.d == resource.data.d
+          && request.resource.data.r.size() >= resource.data.r.size();
+        allow delete: if false;
+      }
+    }
+
+    // ---------- one score per player per day (private) ----------
+    match /scores/{day}/players/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow create: if request.auth != null && request.auth.uid == uid
+        && dayOk(int(day))
+        && request.resource.data.keys().hasOnly(['bb', 't'])
+        && request.resource.data.bb is int
+        && request.resource.data.bb >= 0
+        && request.resource.data.bb <= 700
+        && request.resource.data.bb % 5 == 0;
+      allow update, delete: if false;
+    }
+
+    // ---------- the public tally that draws the bell curve ----------
+    match /stats/{day}/shards/{shard} {
+      allow read: if true;
+      allow create: if freshScore(day)
+        && shard in ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9']
+        && request.resource.data.keys().hasOnly(['n', 'h'])
+        && request.resource.data.n == 1
+        && request.resource.data.h.keys().hasOnly([myBucket(day)])
+        && request.resource.data.h[myBucket(day)] == 1;
+      allow update: if freshScore(day)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['n', 'h'])
+        && request.resource.data.n == resource.data.n + 1
+        && request.resource.data.h.diff(resource.data.h).affectedKeys().hasOnly([myBucket(day)])
+        && request.resource.data.h[myBucket(day)] == resource.data.h.get(myBucket(day), 0) + 1;
+      allow delete: if false;
+    }
+  }
+}
