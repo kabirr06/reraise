@@ -767,6 +767,753 @@
     "format": "pov-meme",
     "trope": "group-chat-comedian"
    }
+  },
+  {
+   "name": "bp03_santa_unwrap",
+   "status": "ready",
+   "score": 7.9,
+   "why": "timely holiday unwrap + expectation vs reality; 3-2 becoming The Nuts is the twist",
+   "caption": "santa really said 3-2 😭 but ReRaise said The Nuts 👑 what did you ask for?",
+   "tags": "#poker #christmas #pokerpuzzle #krillion #fyp",
+   "slot": "2026-12-08T16:30-05:00",
+   "thumb_offset": 1400,
+   "spec": {
+    "name": "bp03_santa_unwrap",
+    "kind": "skit",
+    "format": "unwrap",
+    "trope": "santa-expectation-reality",
+    "duration": 11.0,
+    "script": "../skits/santa_unwrap.js",
+    "bpm": 116,
+    "src": {
+     "tpl": "tptk",
+     "seed": 921295
+    },
+    "board": [
+     [
+      "10",
+      "s"
+     ],
+     [
+      "3",
+      "c"
+     ],
+     [
+      "2",
+      "h"
+     ]
+    ],
+    "prompt": "",
+    "hook": "what i asked santa for:",
+    "captions": [
+     {
+      "a": 3,
+      "b": 11,
+      "html": "what i got: what it scored on ReRaise:"
+     }
+    ],
+    "answers": [
+     {
+      "cards": [
+       [
+        "A",
+        "h"
+       ],
+       [
+        "A",
+        "d"
+       ]
+      ],
+      "tier": "Fish",
+      "bb": "+5 BB",
+      "label": "",
+      "in": 7.6
+     },
+     {
+      "cards": [
+       [
+        "3",
+        "h"
+       ],
+       [
+        "2",
+        "s"
+       ]
+      ],
+      "tier": "The Nuts",
+      "bb": "+100 BB",
+      "label": "",
+      "in": 8.0
+     }
+    ],
+    "lyrics": [],
+    "chords": [
+     [
+      60,
+      64,
+      67
+     ],
+     [
+      65,
+      69,
+      72
+     ],
+     [
+      67,
+      71,
+      74
+     ],
+     [
+      60,
+      64,
+      67
+     ]
+    ],
+    "sfx": [
+     [
+      0.1,
+      "pop"
+     ],
+     [
+      1.5,
+      "tear"
+     ],
+     [
+      1.7,
+      "ding"
+     ],
+     [
+      3.0,
+      "whoosh"
+     ],
+     [
+      4.5,
+      "tear"
+     ],
+     [
+      4.8,
+      "womp"
+     ],
+     [
+      6.0,
+      "whoosh"
+     ],
+     [
+      7.4,
+      "tear"
+     ],
+     [
+      7.6,
+      "flip"
+     ],
+     [
+      8.0,
+      "nuts"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "skit01_training_montage",
+   "status": "ready",
+   "score": 7.6,
+   "why": "underdog training-montage arc told like a music video",
+   "caption": "from seven-deuce to crown in 7 days 👑 tag the friend who needs a training arc\n\nfor fun only: a home game with chips, no money. ReRaise is a free puzzle game and we do not promote gambling.",
+   "tags": "#poker #pokertok #animation #krillion #fyp",
+   "slot": "2026-12-08T18:00-05:00",
+   "thumb_offset": 1400,
+   "spec": {
+    "name": "skit01_training_montage",
+    "kind": "skit",
+    "format": "skit",
+    "trope": "training-montage",
+    "duration": 21.0,
+    "script": "../skits/training_montage.js",
+    "bpm": 120,
+    "key": "A",
+    "hook": "friday poker night, leo goes all in",
+    "captions": [],
+    "answers": [],
+    "board": [
+     [
+      "K",
+      "h"
+     ],
+     [
+      "Q",
+      "h"
+     ],
+     [
+      "7",
+      "c"
+     ],
+     [
+      "4",
+      "h"
+     ],
+     [
+      "2",
+      "s"
+     ]
+    ],
+    "prompt": "",
+    "lyrics": [
+     [
+      0.15,
+      2.2,
+      7
+     ],
+     [
+      2.2,
+      4.4,
+      5
+     ],
+     [
+      4.4,
+      6.4,
+      9
+     ],
+     [
+      6.4,
+      8.4,
+      4
+     ],
+     [
+      8.4,
+      10.4,
+      4
+     ],
+     [
+      10.4,
+      12.4,
+      4
+     ],
+     [
+      12.4,
+      14.4,
+      6
+     ],
+     [
+      14.4,
+      16.4,
+      6
+     ],
+     [
+      16.4,
+      18.4,
+      5
+     ],
+     [
+      18.4,
+      21.0,
+      4
+     ]
+    ],
+    "sfx": [
+     [
+      1.9,
+      "flip"
+     ],
+     [
+      2.0,
+      "womp"
+     ],
+     [
+      2.5,
+      "chips"
+     ],
+     [
+      4.4,
+      "whoosh"
+     ],
+     [
+      6.4,
+      "whoosh"
+     ],
+     [
+      6.9,
+      "womp"
+     ],
+     [
+      8.4,
+      "whoosh"
+     ],
+     [
+      8.9,
+      "ding"
+     ],
+     [
+      10.4,
+      "whoosh"
+     ],
+     [
+      10.9,
+      "nuts"
+     ],
+     [
+      12.4,
+      "whoosh"
+     ],
+     [
+      12.6,
+      "deal5"
+     ],
+     [
+      13.6,
+      "zap"
+     ],
+     [
+      14.0,
+      "chips"
+     ],
+     [
+      15.0,
+      "flip"
+     ],
+     [
+      15.5,
+      "flip"
+     ],
+     [
+      15.7,
+      "nuts"
+     ],
+     [
+      18.4,
+      "whoosh"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "bp02_poker_wrapped",
+   "status": "ready",
+   "score": 7.6,
+   "why": "rides this month's Wrapped wave; very shareable 'this is me' slides",
+   "caption": "your 2026 poker wrapped is in 🎁 drop your top hand below 👇",
+   "tags": "#poker #wrapped #pokertok #texasholdem #dailygame",
+   "slot": "2026-12-08T19:30-05:00",
+   "thumb_offset": 1400,
+   "spec": {
+    "name": "bp02_poker_wrapped",
+    "kind": "skit",
+    "format": "wrapped",
+    "trope": "wrapped-parody",
+    "duration": 12.6,
+    "script": "../skits/wrapped.js",
+    "bpm": 124,
+    "src": {},
+    "board": [
+     [
+      "7",
+      "c"
+     ],
+     [
+      "2",
+      "d"
+     ]
+    ],
+    "prompt": "",
+    "hook": "your 2026 poker wrapped",
+    "captions": [
+     {
+      "a": 2,
+      "b": 12,
+      "html": "top hand 7-2 offsuit played 412 times won 0"
+     }
+    ],
+    "answers": [],
+    "lyrics": [],
+    "chords": [
+     [
+      60,
+      64,
+      67
+     ],
+     [
+      57,
+      60,
+      64
+     ],
+     [
+      53,
+      57,
+      60
+     ],
+     [
+      55,
+      59,
+      62
+     ]
+    ],
+    "sfx": [
+     [
+      0,
+      "whoosh"
+     ],
+     [
+      0.2,
+      "pop"
+     ],
+     [
+      2,
+      "whoosh"
+     ],
+     [
+      4,
+      "whoosh"
+     ],
+     [
+      6,
+      "whoosh"
+     ],
+     [
+      6.1,
+      "chips"
+     ],
+     [
+      8,
+      "whoosh"
+     ],
+     [
+      8.3,
+      "womp"
+     ],
+     [
+      10.2,
+      "whoosh"
+     ],
+     [
+      10.4,
+      "nuts"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "skit02_overthinker",
+   "status": "ready",
+   "score": 7.3,
+   "why": "LOADING 47% gag; everyone has an overthinker friend to tag",
+   "caption": "tag the friend who's still loading 🤯\n\nfor fun only: a home game with chips, no money. ReRaise is a free puzzle game and we do not promote gambling.",
+   "tags": "#poker #pokertok #animation #skit #dailygame",
+   "slot": "2026-12-08T21:00-05:00",
+   "thumb_offset": 1400,
+   "spec": {
+    "name": "skit02_overthinker",
+    "kind": "skit",
+    "format": "skit",
+    "trope": "overthinker-vs-natural",
+    "duration": 18.0,
+    "script": "../skits/overthinker.js",
+    "bpm": 120,
+    "chords": [
+     [
+      57,
+      60,
+      64
+     ],
+     [
+      55,
+      59,
+      62
+     ],
+     [
+      53,
+      57,
+      60
+     ],
+     [
+      52,
+      56,
+      59
+     ]
+    ],
+    "hook": "he's watched every video, knows every chart",
+    "captions": [],
+    "answers": [],
+    "board": [
+     [
+      "9",
+      "s"
+     ],
+     [
+      "8",
+      "d"
+     ],
+     [
+      "7",
+      "c"
+     ],
+     [
+      "K",
+      "h"
+     ],
+     [
+      "2",
+      "s"
+     ]
+    ],
+    "prompt": "",
+    "lyrics": [
+     [
+      0.15,
+      2.2,
+      7
+     ],
+     [
+      2.2,
+      4.2,
+      6
+     ],
+     [
+      4.2,
+      6.2,
+      6
+     ],
+     [
+      6.2,
+      8.2,
+      7
+     ],
+     [
+      8.2,
+      10.2,
+      2
+     ],
+     [
+      10.2,
+      12.2,
+      6
+     ],
+     [
+      12.2,
+      14.2,
+      8
+     ],
+     [
+      14.2,
+      16.2,
+      3
+     ],
+     [
+      16.2,
+      18.0,
+      4
+     ]
+    ],
+    "sfx": [
+     [
+      2.4,
+      "pop"
+     ],
+     [
+      4.2,
+      "whoosh"
+     ],
+     [
+      4.35,
+      "deal5"
+     ],
+     [
+      6.4,
+      "ding"
+     ],
+     [
+      8.6,
+      "chips"
+     ],
+     [
+      10.2,
+      "flip"
+     ],
+     [
+      10.5,
+      "flip"
+     ],
+     [
+      10.7,
+      "nuts"
+     ],
+     [
+      11.0,
+      "womp"
+     ],
+     [
+      14.2,
+      "whoosh"
+     ],
+     [
+      14.3,
+      "pop"
+     ],
+     [
+      16.2,
+      "whoosh"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "bp01_five_stages",
+   "status": "ready",
+   "score": 7.9,
+   "why": "trend structure; 'which stage are you' comment bait",
+   "caption": "which stage are you on? be honest 👀",
+   "tags": "#poker #pokerpuzzle #krillion #5stages #fyp",
+   "slot": "2026-12-08T22:30-05:00",
+   "thumb_offset": 1400,
+   "spec": {
+    "name": "bp01_five_stages",
+    "kind": "skit",
+    "format": "five-stages",
+    "trope": "five-stages",
+    "duration": 13.4,
+    "script": "../skits/five_stages.js",
+    "bpm": 110,
+    "src": {
+     "tpl": "flush",
+     "seed": 900025
+    },
+    "board": [
+     [
+      "K",
+      "s"
+     ],
+     [
+      "Q",
+      "d"
+     ],
+     [
+      "8",
+      "s"
+     ],
+     [
+      "6",
+      "c"
+     ],
+     [
+      "5",
+      "s"
+     ]
+    ],
+    "prompt": "",
+    "hook": "5 stages of playing ReRaise for the first time",
+    "captions": [
+     {
+      "a": 2,
+      "b": 13.4,
+      "html": "confidence betrayal spite enlightenment obsession"
+     }
+    ],
+    "answers": [
+     {
+      "cards": [
+       [
+        "A",
+        "s"
+       ],
+       [
+        "Q",
+        "s"
+       ]
+      ],
+      "tier": "Fish",
+      "bb": "+5 BB",
+      "label": "",
+      "in": 4.2
+     },
+     {
+      "cards": [
+       [
+        "3",
+        "s"
+       ],
+       [
+        "2",
+        "s"
+       ]
+      ],
+      "tier": "The Nuts",
+      "bb": "+100 BB",
+      "label": "",
+      "in": 8.6
+     }
+    ],
+    "lyrics": [],
+    "chords": [
+     [
+      57,
+      60,
+      64
+     ],
+     [
+      53,
+      57,
+      60
+     ],
+     [
+      48,
+      52,
+      55
+     ],
+     [
+      55,
+      59,
+      62
+     ]
+    ],
+    "sfx": [
+     [
+      0.1,
+      "pop"
+     ],
+     [
+      2.0,
+      "whoosh"
+     ],
+     [
+      2.0,
+      "pop"
+     ],
+     [
+      4.2,
+      "whoosh"
+     ],
+     [
+      4.4,
+      "womp"
+     ],
+     [
+      6.4,
+      "whoosh"
+     ],
+     [
+      6.6,
+      "flip"
+     ],
+     [
+      6.9,
+      "flip"
+     ],
+     [
+      8.6,
+      "whoosh"
+     ],
+     [
+      8.7,
+      "nuts"
+     ],
+     [
+      10.8,
+      "whoosh"
+     ],
+     [
+      12.8,
+      "ding"
+     ]
+    ]
+   }
   }
  ],
  "learnings": []
