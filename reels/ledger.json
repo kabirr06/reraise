@@ -1,0 +1,773 @@
+{
+ "account": "play.reraise",
+ "posts": [
+  {
+   "name": "reel01_best_hand_worst_answer",
+   "status": "rejected",
+   "score": 6.0,
+   "note": "ad-style end card, two pair less satisfying; rework before use",
+   "spec": {
+    "name": "reel01_best_hand_worst_answer",
+    "duration": 13.0,
+    "hook": "The best hand here is the <span class=\"g\">worst</span> answer",
+    "hookEnd": 2.4,
+    "captions": [
+     {
+      "a": 2.6,
+      "b": 5.3,
+      "html": "Most players type…",
+      "top": 300,
+      "size": 100
+     },
+     {
+      "a": 5.5,
+      "b": 9.4,
+      "html": "The <span class=\"g\">rarest</span> valid answer:",
+      "top": 300,
+      "size": 100
+     }
+    ],
+    "eyebrow": "DAILY DEAL #1 · HAND 1",
+    "prompt": "Name a hand whose best hand is exactly <b>two pair</b>.",
+    "promptAt": 0.6,
+    "clockSpeed": 3.0,
+    "board": [
+     [
+      "Q",
+      "s"
+     ],
+     [
+      "J",
+      "s"
+     ],
+     [
+      "10",
+      "c"
+     ],
+     [
+      "5",
+      "c"
+     ],
+     [
+      "2",
+      "h"
+     ]
+    ],
+    "dealAt": 0.15,
+    "dealGap": 0.14,
+    "answers": [
+     {
+      "cards": [
+       [
+        "Q",
+        "d"
+       ],
+       [
+        "10",
+        "s"
+       ]
+      ],
+      "in": 2.9,
+      "labelAt": 3.4,
+      "label": "Top two pair",
+      "badgeAt": 3.9,
+      "tier": "Fish",
+      "bb": "+5 BB",
+      "chip": "#e8e6df",
+      "out": 5.3
+     },
+     {
+      "cards": [
+       [
+        "5",
+        "h"
+       ],
+       [
+        "2",
+        "d"
+       ]
+      ],
+      "in": 5.9,
+      "labelAt": 6.6,
+      "label": "Bottom two pair",
+      "badgeAt": 7.3,
+      "tier": "The Nuts",
+      "bb": "+100 BB",
+      "chip": "#d6ab4f",
+      "nuts": true,
+      "out": 9.6
+     }
+    ],
+    "endAt": 9.8,
+    "end1": "Obvious answers pay <span class=\"g\">pennies</span>.",
+    "cta": "Play free · link in bio",
+    "sub": "New deal every night · 7pm ET",
+    "src": {
+     "deal": 1,
+     "hand": 1
+    },
+    "format": "reveal",
+    "trope": "obvious-vs-rare"
+   }
+  },
+  {
+   "name": "reel02_pov_krillion_poker",
+   "status": "rendered",
+   "score": 8.0,
+   "note": "good to post on a later day",
+   "spec": {
+    "name": "reel02_pov_krillion_poker",
+    "duration": 11.6,
+    "style": "native",
+    "hook": "pov: you finished krillion in 3 minutes so you try the poker one&nbsp;<i class=\"e\">👀</i>",
+    "hookEnd": 2.5,
+    "captions": [
+     {
+      "a": 2.7,
+      "b": 5.5,
+      "html": "me: easy. ace-queen of hearts. best flush possible&nbsp;<i class=\"e\">😎</i>"
+     },
+     {
+      "a": 5.7,
+      "b": 9.4,
+      "html": "my friend who's never played poker: “is 3-2 good?”"
+     },
+     {
+      "a": 9.6,
+      "b": 11.6,
+      "html": "the worst flush was the nuts???&nbsp;<i class=\"e\">😭</i>"
+     }
+    ],
+    "eyebrow": "RERAISE",
+    "prompt": "Name a two-card hand that makes a <b>flush</b>.",
+    "promptAt": 0.6,
+    "clockSpeed": 3.0,
+    "board": [
+     [
+      "K",
+      "h"
+     ],
+     [
+      "10",
+      "s"
+     ],
+     [
+      "9",
+      "h"
+     ],
+     [
+      "8",
+      "h"
+     ],
+     [
+      "3",
+      "s"
+     ]
+    ],
+    "dealAt": 0.15,
+    "dealGap": 0.14,
+    "answers": [
+     {
+      "cards": [
+       [
+        "A",
+        "h"
+       ],
+       [
+        "Q",
+        "h"
+       ]
+      ],
+      "in": 3.0,
+      "label": "Best flush possible",
+      "badgeAt": 4.0,
+      "tier": "Fish",
+      "bb": "+5 BB",
+      "chip": "#e8e6df",
+      "out": 5.5
+     },
+     {
+      "cards": [
+       [
+        "3",
+        "h"
+       ],
+       [
+        "2",
+        "h"
+       ]
+      ],
+      "in": 6.1,
+      "label": "Worst flush possible",
+      "badgeAt": 7.6,
+      "tier": "The Nuts",
+      "bb": "+100 BB",
+      "chip": "#d6ab4f",
+      "nuts": true,
+      "out": 11.0
+     }
+    ],
+    "src": {
+     "tpl": "flush",
+     "seed": 900012
+    },
+    "format": "pov-meme",
+    "trope": "clueless-friend"
+   }
+  },
+  {
+   "name": "reel04_pocket_aces_fish",
+   "status": "ready",
+   "score": 7.5,
+   "caption": "jacks > aces apparently 😭 would you have typed aces too?",
+   "tags": "#poker #pokertok #krillion #dailygame #fyp",
+   "slot": "2026-12-07T16:30-05:00",
+   "thumb_offset": 1400,
+   "spec": {
+    "name": "reel04_pocket_aces_fish",
+    "duration": 11.6,
+    "style": "native",
+    "hook": "pov: krillion's done and you need a new daily fix&nbsp;<i class=\"e\">🫠</i>",
+    "hookEnd": 2.5,
+    "captions": [
+     {
+      "a": 2.7,
+      "b": 5.5,
+      "html": "me: pocket aces. obviously&nbsp;<i class=\"e\">🚀</i>"
+     },
+     {
+      "a": 5.7,
+      "b": 9.4,
+      "html": "my friend: “wait can i put jacks?”"
+     },
+     {
+      "a": 9.6,
+      "b": 11.6,
+      "html": "why are jacks worth 20x more than aces&nbsp;<i class=\"e\">😭</i>"
+     }
+    ],
+    "eyebrow": "RERAISE",
+    "prompt": "Name a hand that beats <b>top pair, top kicker</b> (no sets).",
+    "promptAt": 0.6,
+    "clockSpeed": 3.0,
+    "board": [
+     [
+      "10",
+      "h"
+     ],
+     [
+      "4",
+      "d"
+     ],
+     [
+      "3",
+      "h"
+     ]
+    ],
+    "dealAt": 0.15,
+    "dealGap": 0.14,
+    "answers": [
+     {
+      "cards": [
+       [
+        "A",
+        "h"
+       ],
+       [
+        "A",
+        "d"
+       ]
+      ],
+      "in": 3.0,
+      "label": "Pocket aces",
+      "badgeAt": 4.0,
+      "tier": "Fish",
+      "bb": "+5 BB",
+      "chip": "#e8e6df",
+      "out": 5.5
+     },
+     {
+      "cards": [
+       [
+        "J",
+        "s"
+       ],
+       [
+        "J",
+        "d"
+       ]
+      ],
+      "in": 6.1,
+      "label": "Pocket jacks",
+      "badgeAt": 7.6,
+      "tier": "The Nuts",
+      "bb": "+100 BB",
+      "chip": "#d6ab4f",
+      "nuts": true,
+      "out": 11.0
+     }
+    ],
+    "src": {
+     "tpl": "tptk",
+     "seed": 910001
+    },
+    "format": "pov-meme",
+    "trope": "clueless-friend"
+   }
+  },
+  {
+   "name": "reel03_worst_hand_best_answer",
+   "status": "ready",
+   "score": 7.6,
+   "caption": "the worst hand in poker finally wins one 😤 would you have found it? new deal every night 7pm ET · link in bio",
+   "tags": "#poker #pokerpuzzle #texasholdem #pokerhands #dailygame",
+   "slot": "2026-12-07T19:30-05:00",
+   "thumb_offset": 1400,
+   "spec": {
+    "name": "reel03_worst_hand_best_answer",
+    "duration": 12.0,
+    "hook": "The worst hand in poker is the <span class=\"g\">best</span> answer here",
+    "hookEnd": 2.4,
+    "captions": [
+     {
+      "a": 2.6,
+      "b": 5.3,
+      "html": "Most players type…",
+      "top": 300,
+      "size": 100
+     },
+     {
+      "a": 5.5,
+      "b": 9.4,
+      "html": "The <span class=\"g\">rarest</span> valid answer:",
+      "top": 300,
+      "size": 100
+     },
+     {
+      "a": 9.6,
+      "b": 12.0,
+      "html": "Would you have <span class=\"g\">found</span> it?",
+      "top": 300,
+      "size": 100
+     }
+    ],
+    "eyebrow": "DAILY DEAL #1 · HAND 4",
+    "prompt": "Name a two-card hand that makes a <b>full house</b>.",
+    "promptAt": 0.6,
+    "clockSpeed": 3.0,
+    "board": [
+     [
+      "J",
+      "d"
+     ],
+     [
+      "7",
+      "h"
+     ],
+     [
+      "2",
+      "h"
+     ],
+     [
+      "2",
+      "d"
+     ]
+    ],
+    "dealAt": 0.15,
+    "dealGap": 0.14,
+    "answers": [
+     {
+      "cards": [
+       [
+        "J",
+        "s"
+       ],
+       [
+        "J",
+        "c"
+       ]
+      ],
+      "in": 2.9,
+      "label": "Jacks full of twos",
+      "badgeAt": 3.9,
+      "tier": "Fish",
+      "bb": "+5 BB",
+      "chip": "#e8e6df",
+      "out": 5.3
+     },
+     {
+      "cards": [
+       [
+        "7",
+        "s"
+       ],
+       [
+        "2",
+        "c"
+       ]
+      ],
+      "in": 5.9,
+      "label": "Twos full of sevens",
+      "badgeAt": 7.3,
+      "tier": "The Nuts",
+      "bb": "+100 BB",
+      "chip": "#d6ab4f",
+      "nuts": true,
+      "out": 11.6
+     }
+    ],
+    "src": {
+     "deal": 1,
+     "hand": 4
+    },
+    "format": "reveal",
+    "trope": "worst-hand-wins"
+   }
+  },
+  {
+   "name": "reel06_friends_ranked",
+   "status": "ready",
+   "score": 7.9,
+   "caption": "sam has never played poker and still won 😭 rank your friends' answers below",
+   "tags": "#poker #pokertok #krillion #cardgames #dailygame",
+   "slot": "2026-12-07T18:00-05:00",
+   "thumb_offset": 1400,
+   "spec": {
+    "name": "reel06_friends_ranked",
+    "duration": 13.0,
+    "style": "native",
+    "format": "ranking",
+    "trope": "friend-ranking",
+    "src": {
+     "tpl": "straight",
+     "seed": 910005
+    },
+    "hook": "i made my friends try the poker version of krillion&nbsp;<i class=\"e\">📊</i>",
+    "hookEnd": 2.5,
+    "captions": [
+     {
+      "a": 2.7,
+      "b": 5.1,
+      "html": "jake: “ace-queen, easy”"
+     },
+     {
+      "a": 5.3,
+      "b": 7.7,
+      "html": "maya: “queen-nine?”"
+     },
+     {
+      "a": 7.9,
+      "b": 10.4,
+      "html": "sam, who's never played poker: “9-8?”"
+     },
+     {
+      "a": 10.6,
+      "b": 13.0,
+      "html": "sam's been unbearable since&nbsp;<i class=\"e\">😭</i>"
+     }
+    ],
+    "eyebrow": "RERAISE",
+    "prompt": "Name a two-card hand that makes a <b>straight</b>.",
+    "promptAt": 0.6,
+    "clockSpeed": 2.6,
+    "board": [
+     [
+      "K",
+      "h"
+     ],
+     [
+      "J",
+      "c"
+     ],
+     [
+      "10",
+      "s"
+     ],
+     [
+      "7",
+      "h"
+     ],
+     [
+      "3",
+      "s"
+     ]
+    ],
+    "dealAt": 0.15,
+    "dealGap": 0.14,
+    "answers": [
+     {
+      "cards": [
+       [
+        "A",
+        "d"
+       ],
+       [
+        "Q",
+        "d"
+       ]
+      ],
+      "in": 2.8,
+      "label": "Highest straight",
+      "badgeAt": 3.6,
+      "tier": "Fish",
+      "bb": "+5 BB",
+      "chip": "#e8e6df",
+      "out": 5.0
+     },
+     {
+      "cards": [
+       [
+        "Q",
+        "d"
+       ],
+       [
+        "9",
+        "h"
+       ]
+      ],
+      "in": 5.4,
+      "label": "Middle straight",
+      "badgeAt": 6.2,
+      "tier": "Bluff Catcher",
+      "bb": "+20 BB",
+      "chip": "#3a7bd5",
+      "out": 7.6
+     },
+     {
+      "cards": [
+       [
+        "9",
+        "h"
+       ],
+       [
+        "8",
+        "d"
+       ]
+      ],
+      "in": 8.0,
+      "label": "Lowest straight",
+      "badgeAt": 9.2,
+      "tier": "The Nuts",
+      "bb": "+100 BB",
+      "chip": "#d6ab4f",
+      "nuts": true,
+      "out": 12.6
+     }
+    ]
+   }
+  },
+  {
+   "name": "reel05_grandma_kicker",
+   "status": "ready",
+   "score": 7.2,
+   "caption": "never playing with grandma again 💀 tag someone who'd type 5-2",
+   "tags": "#poker #texasholdem #krillion #dailypuzzle #grandma",
+   "slot": "2026-12-07T21:00-05:00",
+   "thumb_offset": 1400,
+   "spec": {
+    "name": "reel05_grandma_kicker",
+    "duration": 11.6,
+    "style": "native",
+    "hook": "the daily game after krillion that's ruining my friendships&nbsp;<i class=\"e\">💔</i>",
+    "hookEnd": 2.5,
+    "captions": [
+     {
+      "a": 2.7,
+      "b": 5.5,
+      "html": "me: ace-five. best kicker&nbsp;<i class=\"e\">😎</i>"
+     },
+     {
+      "a": 5.7,
+      "b": 9.4,
+      "html": "my grandma: “five-two?”"
+     },
+     {
+      "a": 9.6,
+      "b": 11.6,
+      "html": "grandma's up 100 bb&nbsp;<i class=\"e\">😭</i>"
+     }
+    ],
+    "eyebrow": "RERAISE",
+    "prompt": "Name a two-card hand that makes <b>three of a kind</b>.",
+    "promptAt": 0.6,
+    "clockSpeed": 3.0,
+    "board": [
+     [
+      "Q",
+      "s"
+     ],
+     [
+      "9",
+      "d"
+     ],
+     [
+      "5",
+      "d"
+     ],
+     [
+      "5",
+      "c"
+     ]
+    ],
+    "dealAt": 0.15,
+    "dealGap": 0.14,
+    "answers": [
+     {
+      "cards": [
+       [
+        "A",
+        "h"
+       ],
+       [
+        "5",
+        "h"
+       ]
+      ],
+      "in": 3.0,
+      "label": "Best kicker",
+      "badgeAt": 4.0,
+      "tier": "Fish",
+      "bb": "+5 BB",
+      "chip": "#e8e6df",
+      "out": 5.5
+     },
+     {
+      "cards": [
+       [
+        "5",
+        "h"
+       ],
+       [
+        "2",
+        "d"
+       ]
+      ],
+      "in": 6.1,
+      "label": "Worst kicker",
+      "badgeAt": 7.6,
+      "tier": "The Nuts",
+      "bb": "+100 BB",
+      "chip": "#d6ab4f",
+      "nuts": true,
+      "out": 11.0
+     }
+    ],
+    "src": {
+     "tpl": "trips",
+     "seed": 910001
+    },
+    "format": "pov-meme",
+    "trope": "grandma"
+   }
+  },
+  {
+   "name": "reel07_group_chat_comedian",
+   "status": "ready",
+   "score": 7.6,
+   "caption": "tag the group chat comedian 🤓 what would you have typed?",
+   "tags": "#poker #pokertok #krillion #brainteaser #fyp",
+   "slot": "2026-12-07T22:30-05:00",
+   "thumb_offset": 1400,
+   "spec": {
+    "name": "reel07_group_chat_comedian",
+    "duration": 11.6,
+    "style": "native",
+    "hook": "pov: you think you're the funny one in the group chat&nbsp;<i class=\"e\">🤓</i>",
+    "hookEnd": 2.5,
+    "captions": [
+     {
+      "a": 2.7,
+      "b": 5.5,
+      "html": "me: 3-2. can't miss harder than that&nbsp;<i class=\"e\">😂</i>"
+     },
+     {
+      "a": 5.7,
+      "b": 9.4,
+      "html": "nobody thought of this one: king-queen&nbsp;<i class=\"e\">👑</i>"
+     },
+     {
+      "a": 9.6,
+      "b": 11.6,
+      "html": "the joke was already taken&nbsp;<i class=\"e\">💀</i>"
+     }
+    ],
+    "eyebrow": "RERAISE",
+    "prompt": "Name a two-card hand that <b>misses completely</b>.",
+    "promptAt": 0.6,
+    "clockSpeed": 3.0,
+    "board": [
+     [
+      "A",
+      "h"
+     ],
+     [
+      "J",
+      "d"
+     ],
+     [
+      "7",
+      "c"
+     ],
+     [
+      "6",
+      "s"
+     ],
+     [
+      "5",
+      "h"
+     ]
+    ],
+    "dealAt": 0.15,
+    "dealGap": 0.14,
+    "answers": [
+     {
+      "cards": [
+       [
+        "3",
+        "s"
+       ],
+       [
+        "2",
+        "c"
+       ]
+      ],
+      "in": 3.0,
+      "label": "Most obvious miss",
+      "badgeAt": 4.0,
+      "tier": "Fish",
+      "bb": "+5 BB",
+      "chip": "#e8e6df",
+      "out": 5.5
+     },
+     {
+      "cards": [
+       [
+        "K",
+        "c"
+       ],
+       [
+        "Q",
+        "c"
+       ]
+      ],
+      "in": 6.1,
+      "label": "Rarest miss",
+      "badgeAt": 7.6,
+      "tier": "The Nuts",
+      "bb": "+100 BB",
+      "chip": "#d6ab4f",
+      "nuts": true,
+      "out": 11.0
+     }
+    ],
+    "src": {
+     "tpl": "air",
+     "seed": 910006
+    },
+    "format": "pov-meme",
+    "trope": "group-chat-comedian"
+   }
+  }
+ ],
+ "learnings": []
+}
