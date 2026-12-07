@@ -112,7 +112,7 @@
   },
   {
    "name": "reel02_pov_krillion_poker",
-   "status": "rendered",
+   "status": "ready",
    "score": 8.0,
    "note": "good to post on a later day",
    "spec": {
@@ -213,11 +213,16 @@
     },
     "format": "pov-meme",
     "trope": "clueless-friend"
-   }
+   },
+   "slot": "2026-12-07T13:50-05:00",
+   "also_on": [
+    "x",
+    "tiktok"
+   ]
   },
   {
    "name": "reel04_pocket_aces_fish",
-   "status": "ready",
+   "status": "posted",
    "score": 7.5,
    "caption": "jacks > aces apparently 😭 would you have typed aces too?",
    "tags": "#poker #pokertok #krillion #dailygame #fyp",
@@ -313,7 +318,12 @@
     },
     "format": "pov-meme",
     "trope": "clueless-friend"
-   }
+   },
+   "ig_media_id": "17979256593177924",
+   "posted_at": "2026-12-07T07:50-05:00",
+   "also_on": [
+    "tiktok"
+   ]
   },
   {
    "name": "reel03_worst_hand_best_answer",
@@ -426,7 +436,7 @@
   },
   {
    "name": "reel06_friends_ranked",
-   "status": "ready",
+   "status": "posted",
    "score": 7.9,
    "caption": "sam has never played poker and still won 😭 rank your friends' answers below",
    "tags": "#poker #pokertok #krillion #cardgames #dailygame",
@@ -554,11 +564,17 @@
       "out": 12.6
      }
     ]
-   }
+   },
+   "ig_media_id": "18083628254753078",
+   "posted_at": "2026-12-07T09:20-05:00",
+   "also_on": [
+    "tiktok",
+    "x"
+   ]
   },
   {
    "name": "reel05_grandma_kicker",
-   "status": "ready",
+   "status": "posted",
    "score": 7.2,
    "caption": "never playing with grandma again 💀 tag someone who'd type 5-2",
    "tags": "#poker #texasholdem #krillion #dailypuzzle #grandma",
@@ -658,11 +674,17 @@
     },
     "format": "pov-meme",
     "trope": "grandma"
-   }
+   },
+   "ig_media_id": "18103221485223025",
+   "posted_at": "2026-12-07T10:50-05:00",
+   "also_on": [
+    "tiktok",
+    "x"
+   ]
   },
   {
    "name": "reel07_group_chat_comedian",
-   "status": "ready",
+   "status": "posted",
    "score": 7.6,
    "caption": "tag the group chat comedian 🤓 what would you have typed?",
    "tags": "#poker #pokertok #krillion #brainteaser #fyp",
@@ -766,7 +788,12 @@
     },
     "format": "pov-meme",
     "trope": "group-chat-comedian"
-   }
+   },
+   "ig_media_id": "18101486237119257",
+   "posted_at": "2026-12-07T12:20-05:00",
+   "also_on": [
+    "tiktok"
+   ]
   },
   {
    "name": "bp03_santa_unwrap",
