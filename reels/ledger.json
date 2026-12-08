@@ -218,7 +218,8 @@
    "also_on": [
     "x",
     "tiktok"
-   ]
+   ],
+   "ig_media_id": "17959464888320974"
   },
   {
    "name": "reel04_pocket_aces_fish",
@@ -432,7 +433,8 @@
     },
     "format": "reveal",
     "trope": "worst-hand-wins"
-   }
+   },
+   "ig_media_id": "17996249238081023"
   },
   {
    "name": "reel06_friends_ranked",
@@ -939,7 +941,8 @@
      ]
     ]
    },
-   "yt_id": "x-qwf2EknfY"
+   "yt_id": "x-qwf2EknfY",
+   "ig_media_id": "18092761484703572"
   },
   {
    "name": "skit01_training_montage",
@@ -1112,7 +1115,8 @@
      ]
     ]
    },
-   "yt_id": "7ff2yxASmvg"
+   "yt_id": "7ff2yxASmvg",
+   "ig_media_id": "18342481732275560"
   },
   {
    "name": "bp02_poker_wrapped",
@@ -1217,7 +1221,8 @@
       "nuts"
      ]
     ]
-   }
+   },
+   "ig_media_id": "18358428658271861"
   },
   {
    "name": "skit02_overthinker",
@@ -1381,7 +1386,8 @@
       "whoosh"
      ]
     ]
-   }
+   },
+   "ig_media_id": "18127475807065263"
   },
   {
    "name": "bp01_five_stages",
@@ -1542,7 +1548,16 @@
       "ding"
      ]
     ]
-   }
+   },
+   "ig_media_id": "18164340223511109"
+  },
+  {
+   "id": "gameplay_vertical",
+   "format": "gameplay",
+   "posted": "2026-12-07",
+   "ig_media_id": "17998430931071291",
+   "tiktok": "under review",
+   "note": "X gameplay post uses gameplay_laptop"
   }
  ],
  "learnings": []
