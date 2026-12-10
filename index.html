@@ -154,6 +154,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid
 .ans button{height:54px;padding:0 22px;border-radius:12px;border:0;background:linear-gradient(#e3bd67,#b8892f);color:#16130b;font:800 20px "Barlow Condensed";letter-spacing:.04em;box-shadow:0 4px 0 #7d5c1c}
 .ans button:active{transform:translateY(3px);box-shadow:0 1px 0 #7d5c1c}
 .ans button:disabled{filter:grayscale(.7) brightness(.7)}
+.picker{display:flex;flex-direction:column;gap:8px;margin:12px auto 0;max-width:520px}.picker .row{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.picker button{min-width:36px;height:42px;padding:0 8px;border-radius:9px;border:1px solid #343a47;background:#12141a;font:700 19px "Barlow Condensed"}.picker button.on{border-color:var(--gold2);color:var(--gold2)}.picker .s-h,.picker .s-d{color:#e0485c}.picker .s-d{color:#4a86e8}.picker .s-c{color:#2fa274}.picker .tip{text-align:center;font-size:13px;color:var(--dim)}
 .hint{text-align:center;font-size:14px;color:var(--dim);margin-top:9px;min-height:21px}
 .hint.err{color:#ff8f9c}
 .shake{animation:shake .35s}
@@ -196,6 +197,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid
       <input id="ansIn" aria-label="Your answer" maxlength="60" enterkeyhint="send">
       <button id="lockBtn" type="submit">LOCK IN</button>
     </form>
+    <div class="picker" id="picker" hidden></div>
     <div class="hint" id="hint"></div>
     <div class="result" id="result" hidden></div>
     <div class="slam" id="slam" hidden><span>CLOCK!</span></div>
@@ -3039,13 +3041,31 @@ setInterval(tickCountdown,1000); tickCountdown();
 
 // ---------------- game ----------------
 let G=null, CL=null;
+// ---- anonymous play tracking (counts only) ----
+const EVF=['start','fin','ret','fmt','unl','tout','first'];
+function track(f){ try{ if(!fdb||!fbUser||EVF.indexOf(f)<0)return; const d=todayIdx();
+  fdb.doc(`ev/${d}/c/${Math.floor(Math.random()*5)}`).set({[f]:firebase.firestore.FieldValue.increment(1)},{merge:true}).catch(()=>{}); }catch(e){} }
+function logUnlisted(q,a){ try{ if(!fdb||!fbUser)return; fdb.collection(`ans/${todayIdx()}/x`).add({q:String(q).slice(0,200),a:String(a).slice(0,60)}).catch(()=>{}); }catch(e){} }
+const isFirstGame=()=>!Object.values(sessions).some(x=>x&&(x.done||x.stub));
+// ---- tap-to-pick cards ----
+let pk=null;
+function renderPicker(on){ const el=$('#picker'); el.hidden=!on; if(!on)return;
+  const R='AKQJT98765432'.split(''), S=[['s','♠'],['h','♥'],['d','♦'],['c','♣']];
+  el.innerHTML=`<div class="row">${R.map(r=>`<button type="button" data-r="${r}" class="${pk===r?'on':''}">${r==='T'?'10':r}</button>`).join('')}</div><div class="row">${S.map(([k,g])=>`<button type="button" data-s="${k}" class="s-${k}">${g}</button>`).join('')}<button type="button" data-x="1">⌫</button></div><div class="tip">Tap a rank, then a suit — twice.</div>`;
+  el.onclick=e=>{ const b=e.target.closest('button'); if(!b||!G||G.phase!=='play')return; const inp=$('#ansIn');
+    if(b.dataset.x){ inp.value=inp.value.trim().split(/\s+/).slice(0,-1).join(' '); pk=null; }
+    else if(b.dataset.r){ pk=b.dataset.r; }
+    else if(b.dataset.s&&pk){ const toks=inp.value.trim()?inp.value.trim().split(/\s+/):[]; if(toks.length>=2)toks.length=0; toks.push(pk+b.dataset.s); inp.value=toks.join(' '); pk=null; }
+    renderPicker(true); };
+}
 function startGame(d,mode){
   const p=puzzleFor(d);
   let r=[];
   if(mode==='ranked'){ const s=sessions[d]; r=s&&s.r?[...s.r]:[];
     if(s&&s.live===r.length&&r.length<7){ r.push({k:p.hands[r.length].k,a:'',t:0,why:'Left the table mid-hand — the dealer mucked it.'}); }
     saveSession(d,{d,r,done:r.length>=7}); if(r.length>=7){openShowdown(d,r,false);return} }
-  G={d,p,mode,r,i:r.length,phase:'play'};
+  G={d,p,mode,r,i:r.length,phase:'play',first:mode==='ranked'&&isFirstGame()};
+  if(mode==='ranked'&&!r.length){ track('start'); if(G.first)track('first'); if(sessions[d-1]&&sessions[d-1].done)track('ret'); }
   show('table'); drawTower(); nextHand();
 }
 function drawTower(){
@@ -3061,34 +3081,34 @@ function nextHand(){
   $('#board').innerHTML=h.k==='A'?h.board.map((c,i)=>cardHTML(c,'deal')).join(''):'';
   $('#board').hidden=h.k!=='A';
   [...$('#board').children].forEach((el,i)=>{el.style.animationDelay=i*90+'ms'; setTimeout(()=>snd('card'),i*90)});
-  $('#ansIn').value=''; $('#ansIn').placeholder=h.k==='A'?'e.g. As Kd':'Type your answer';
+  $('#ansIn').value=''; $('#ansIn').placeholder=h.k==='A'?'Tap cards below or type As Kd':'Type your answer'; pk=null; renderPicker(h.k==='A'); $('#ansIn').setAttribute('inputmode',h.k==='A'&&matchMedia('(pointer:coarse)').matches?'none':'text');
   $('#ansIn').disabled=false; $('#lockBtn').disabled=false; $('#ansForm').hidden=false;
-  $('#hint').className='hint'; $('#hint').textContent=h.k==='A'?'Suits: s ♠  h ♥  d ♦  c ♣':'Spelling variants and abbreviations count.';
+  $('#hint').className='hint'; $('#hint').textContent=(G.first&&G.i===0)?'First game: 45 seconds a hand. Any valid answer scores — rarer ones score more.':(h.k==='A'?'Suits: s ♠  h ♥  d ♦  c ♣':'Spelling variants and abbreviations count.');
   $('#result').hidden=true; $('#slam').hidden=true;
   if(G.mode==='ranked'){ const s=sessions[G.d]; saveSession(G.d,{...s,live:G.i}); }
   drawTower(); setTimeout(()=>$('#ansIn').focus({preventScroll:true}),50);
-  startClock(30000);
+  startClock(G.first?45000:30000);
 }
 // clock
-function startClock(ms){ stopClock(); CL={end:performance.now()+ms,left:ms,lastS:99}; CL.raf=requestAnimationFrame(tickClock); }
+function startClock(ms){ stopClock(); CL={end:performance.now()+ms,left:ms,lastS:99,total:ms}; CL.raf=requestAnimationFrame(tickClock); }
 function stopClock(){ if(CL&&CL.raf)cancelAnimationFrame(CL.raf); }
 function pauseClock(){ if(!CL)return; stopClock(); CL.left=Math.max(0,CL.end-performance.now()); CL.paused=true; }
 function resumeClock(){ if(!CL||!CL.paused)return; CL.paused=false; CL.end=performance.now()+CL.left; CL.raf=requestAnimationFrame(tickClock); }
 function tickClock(){ const left=Math.max(0,CL.end-performance.now()), s=Math.ceil(left/1000);
-  $('#clockFg').setAttribute('stroke-dashoffset',(194.8*(1-left/30000)).toFixed(1));
+  $('#clockFg').setAttribute('stroke-dashoffset',(194.8*(1-left/CL.total)).toFixed(1));
   $('#clockN').textContent=s; $('#clock').classList.toggle('hot',left<=5000);
   if(s!==CL.lastS){ if(s<=5&&s>0)snd('tick'); CL.lastS=s; }
   if(left<=0){ timeout(); return } CL.raf=requestAnimationFrame(tickClock); }
 function timeout(){
   if(!G||G.phase!=='play')return; G.phase='done'; $('#ansIn').disabled=true; $('#lockBtn').disabled=true;
-  $('#slam').hidden=false; snd('clock');
+  $('#slam').hidden=false; snd('clock'); track('tout');
   record({k:G.p.hands[G.i].k,a:'',t:0,why:'The floor called the clock. Hand mucked.'});
   setTimeout(()=>{ $('#slam').hidden=true; advance(); },1700);
 }
 $('#ansForm').onsubmit=async e=>{ e.preventDefault(); if(!G||G.phase!=='play')return;
   const v=$('#ansIn').value.trim(); if(!v){shakeHint('Type an answer first.');return}
   const h=G.p.hands[G.i];
-  if(h.k==='A'){ const r=scoreA(h,v); if(r.fmt){shakeHint('Name two exact cards with suits — like As Kd or 7d2c.');return}
+  if(h.k==='A'){ const r=scoreA(h,v); if(r.fmt){track('fmt'); shakeHint('Pick two exact cards — tap them below, or type like As Kd.');return}
     stopClock(); G.phase='done';
     const res={k:'A',a:r.a,t:r.t,why:r.t?`You made ${hname(r.e)}. ${line(r.t,r.a+G.d)}`:r.why};
     record(res); showResult(res); return; }
@@ -3100,7 +3120,9 @@ $('#ansForm').onsubmit=async e=>{ e.preventDefault(); if(!G||G.phase!=='play')re
     if(j){ G.phase='done'; const res={k:h.k,a:j.a,t:j.t,why:j.why,ai:1}; record(res); showResult(res); return; }
     G.phase='play'; $('#ansIn').disabled=false; $('#lockBtn').disabled=false; resumeClock();
     shakeHint("The floor couldn't rule on that one — try another answer."); return; }
-  shakeHint("The dealer doesn't recognize that one — check spelling or try another.");
+  if(v.replace(/[^a-z]/gi,'').length>=3){ stopClock(); G.phase='done'; track('unl'); logUnlisted(h.q,v);
+    const res={k:h.k,a:v.slice(0,40),t:1,why:'Not on the dealer\'s list yet — counted as a valid common answer. We review new answers daily.'}; record(res); showResult(res); return; }
+  shakeHint("Type a real answer — at least a word.");
 };
 function shakeHint(t){ const el=$('#hint'); el.className='hint err'; el.textContent=t; $('#ansForm').classList.remove('shake'); void $('#ansForm').offsetWidth; $('#ansForm').classList.add('shake'); $('#ansIn').focus({preventScroll:true}); }
 async function judge(h,ans){
@@ -3125,9 +3147,9 @@ Reply with only JSON like {"is_valid":true,"canonical":"Short name","niche_score
     return {a:String(r.canonical||ans).slice(0,40),t:tierOf(sc),why:reason||line(tierOf(sc),ans)};
   }catch(e){ if(e&&['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'].includes(e.code)) sampleFn=null; return null; }
 }
-function record(res){ G.r.push(res); if(G.mode==='ranked'){ saveSession(G.d,{d:G.d,r:G.r,done:G.r.length>=7}); } }
+function record(res){ G.r.push(res); if(G.mode==='ranked'){ saveSession(G.d,{d:G.d,r:G.r,done:G.r.length>=7}); if(G.r.length>=7)track('fin'); } }
 function showResult(res){
-  $('#ansForm').hidden=true; const last=G.i===6;
+  $('#ansForm').hidden=true; renderPicker(false); const last=G.i===6;
   $('#hint').className='hint'; $('#hint').textContent='';
   const el=$('#result'); el.hidden=false;
   el.innerHTML=`<span class="badge t${res.t}"><span class="chip"></span>${TIERS[res.t].n}</span>

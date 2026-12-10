@@ -63,5 +63,21 @@ service cloud.firestore {
         && request.resource.data.h[myBucket(day)] == resource.data.h.get(myBucket(day), 0) + 1;
       allow delete: if false;
     }
+  
+    // ---------- anonymous play counters (public read, increment-only fields) ----------
+    match /ev/{day}/c/{shard} {
+      allow read: if true;
+      allow create, update: if request.auth != null
+        && day == string(int(request.time.toMillis() / 86400000))
+        && request.resource.data.keys().hasOnly(['start','fin','ret','fmt','unl','tout','first']);
+    }
+    // ---------- answers not on the list yet (reviewed to grow the answer banks) ----------
+    match /ans/{day}/x/{id} {
+      allow read: if true;
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['q','a'])
+        && request.resource.data.q is string && request.resource.data.q.size() <= 200
+        && request.resource.data.a is string && request.resource.data.a.size() <= 60;
+    }
   }
 }
